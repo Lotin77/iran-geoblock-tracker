@@ -1,0 +1,8 @@
+{
+ "tehran_cmd": ["ssh", "-p", "22", "-o", "BatchMode=yes", "-o", "ConnectTimeout=30", "user@your-server-in-iran", "bash -s"],
+ "foreign_cmd": ["bash", "-s"],
+ "gap_seconds": 3,
+ "retry_pause_seconds": 120,
+ "data_dir": "./data",
+ "history_dir": "./history"
+}
