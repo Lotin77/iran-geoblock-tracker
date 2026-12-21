@@ -1,6 +1,10 @@
-# Methodology
+# 🔬 Methodology
 
-## Vantage points
+> How the [Iran Geoblock Tracker](README.md) decides whether an Iranian site refuses foreign IP addresses. Back to the [README](README.md) · live table: [English](https://irnebula.com/en/blog/geoblock) · [فارسی](https://irnebula.com/blog/geoblock)
+
+**Contents:** [Vantage points](#-vantage-points) · [Request](#-request) · [Classifying one side](#-classifying-one-side) · [Verdict](#%EF%B8%8F-verdict) · [Choosing the sites](#-choosing-the-sites) · [Limitations](#%EF%B8%8F-limitations)
+
+## 📍 Vantage points
 
 | name | where | address |
 |---|---|---|
@@ -9,7 +13,7 @@
 
 Both send traffic straight out of their own public IPv4 address (no proxy or tunnel). The Tehran machine only runs `curl` for this test; the script arrives over SSH on stdin and nothing is written there.
 
-## Request
+## 📡 Request
 
 For each site, once per run, from each side:
 
@@ -24,7 +28,7 @@ curl -sS -k -L -b "" --max-redirs 6 --connect-timeout 10 -m 15 --compressed \
 - `-b ""` turns on curl's in-memory cookie engine so that cookie-based redirect checks (common on Iranian CDNs) don't loop.
 - Sites are requested one after another with a 3-second gap. Both sides run at the same time, in the same order.
 
-## Classifying one side
+## 🏷️ Classifying one side
 
 | state | meaning |
 |---|---|
@@ -37,7 +41,7 @@ curl -sS -k -L -b "" --max-redirs 6 --connect-timeout 10 -m 15 --compressed \
 
 If both sides get `ok` but the foreign copy contains “not from abroad / turn off your VPN / access denied” wording that the Tehran copy does not, and the page titles differ, the foreign side is treated as a geo page (`geo_page`).
 
-## Verdict
+## ⚖️ Verdict
 
 1. Tehran `ok`, Germany `ok` (and no geo page) → **open**.
 2. Germany `ok`, Tehran failed → **open** (reachable from abroad; the Tehran side had a problem).
@@ -46,11 +50,11 @@ If both sides get `ok` but the foreign copy contains “not from abroad / turn o
 
 Every site in case 3 or 4, and every site where Tehran failed, is requested once more from both sides after a 2-minute pause. A site stays **blocked** only if the retry again shows Tehran `ok` and Germany failing. If Tehran fails on the retry, the verdict is **unknown**. An unknown site never becomes blocked on a single observation.
 
-## Choosing the sites
+## 📋 Choosing the sites
 
 Hosts were taken from each organisation’s own website (for example the online-banking link on the bank’s home page) and confirmed by loading them from Tehran. Hosts that did not resolve or answer from Tehran during selection were replaced or dropped.
 
-## Limitations
+## ⚠️ Limitations
 
 - One datacenter IP per side. Residential or mobile IPs abroad can see different results, and some sites block datacenter ranges whatever the country.
 - Only the first page is tested. A site may open but block foreign IPs at login, the SMS-code step, payment, or in its mobile app API.
