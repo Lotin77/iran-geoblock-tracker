@@ -2,7 +2,7 @@
 
 > How the [Iran Geoblock Tracker](README.md) decides whether an Iranian site refuses foreign IP addresses. Back to the [README](README.md) · live table: [English](https://irnebula.com/en/blog/geoblock) · [فارسی](https://irnebula.com/blog/geoblock)
 
-**Contents:** [Vantage points](#-vantage-points) · [Request](#-request) · [Classifying one side](#-classifying-one-side) · [Verdict](#%EF%B8%8F-verdict) · [Choosing the sites](#-choosing-the-sites) · [Limitations](#%EF%B8%8F-limitations)
+**Contents:** [Vantage points](#-vantage-points) · [Request](#-request) · [Classifying one side](#%EF%B8%8F-classifying-one-side) · [Verdict](#%EF%B8%8F-verdict) · [Choosing the sites](#-choosing-the-sites) · [Limitations](#%EF%B8%8F-limitations)
 
 ## 📍 Vantage points
 

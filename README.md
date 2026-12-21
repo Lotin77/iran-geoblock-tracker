@@ -18,7 +18,7 @@ Banks, payment gateways and government e-services, tested every week from a serv
 [**📥 Download CSV**](https://irnebula.com/data/geoblock.csv) &nbsp;·&nbsp;
 [**🧾 JSON**](https://irnebula.com/data/geoblock.json) &nbsp;·&nbsp;
 [**🔬 Methodology**](METHODOLOGY.md) &nbsp;·&nbsp;
-[**🇮🇷 فارسی**](https://irnebula.com/blog/geoblock)
+[**📖 فارسی**](https://irnebula.com/blog/geoblock)
 
 </div>
 
@@ -228,7 +228,7 @@ It is maintained by the <a href="https://irnebula.com/">NebulaVPN</a> team, a co
 
 <div dir="rtl" lang="fa">
 
-## 🇮🇷 ردیاب سایت‌های ایرانی بسته برای آی‌پی خارجی
+## 📖 ردیاب سایت‌های ایرانی بسته برای آی‌پی خارجی
 
 کدام سایت‌های ایرانی آی‌پی خارج از ایران را نمی‌پذیرند؟
 
